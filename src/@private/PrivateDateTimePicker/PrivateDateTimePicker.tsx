@@ -530,6 +530,8 @@ export const PrivateDateTimePickerInternal = ({
       muiInputProps.endAdornment = (
         <>{endAdornment && <InputAdornment position='end'>{endAdornment}</InputAdornment>}</>
       );
+    } else {
+      muiInputProps.endAdornment = <InputAdornment position='end' />;
     }
     return muiInputProps;
   }, [endAdornment, icon, startAdornment]);
@@ -539,6 +541,7 @@ export const PrivateDateTimePickerInternal = ({
     const readOnly = !enableKeyboardInput;
 
     return {
+      openPickerButton: () => null,
       textField: {
         className: classNames('input-text-field', `align-${align}`),
         inputRef: slotPropsInputRef,
@@ -546,6 +549,7 @@ export const PrivateDateTimePickerInternal = ({
         size,
         color,
         focused,
+        readOnly,
         slotProps: {
           inputLabel: labelShrink ? { shrink: true } : undefined,
           input: slotPropsMuiInputProps,

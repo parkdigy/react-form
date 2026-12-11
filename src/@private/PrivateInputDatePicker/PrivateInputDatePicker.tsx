@@ -105,6 +105,8 @@ const PrivateInputDatePicker = ({
       muiInputProps.endAdornment = (
         <>{endAdornment && <InputAdornment position='end'>{endAdornment}</InputAdornment>}</>
       );
+    } else {
+      muiInputProps.endAdornment = <InputAdornment position='end' />;
     }
 
     return muiInputProps;

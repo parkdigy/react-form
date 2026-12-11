@@ -509,8 +509,8 @@ export const PrivateDatePickerInternal = ({
    * Memo
    * ******************************************************************************************************************/
 
-  /** slotInputProps */
-  const slotInputProps = useMemo(() => {
+  /** slotHtmlInputProps */
+  const slotHtmlInputProps = useMemo(() => {
     const readOnly = !enableKeyboardInput;
     const inputProps: PickersTextFieldSlotProps<PickersInputBaseProps>['htmlInput'] = {
       readOnly,
@@ -521,9 +521,9 @@ export const PrivateDatePickerInternal = ({
     return inputProps;
   }, [enableKeyboardInput]);
 
-  /** slotMuiInputProps */
-  const slotMuiInputProps = useMemo(() => {
-    const muiInputProps: PickersTextFieldSlotProps<PickersInputBaseProps>['input'] = { endAdornment: undefined };
+  /** slotInputProps */
+  const slotInputProps = useMemo(() => {
+    const muiInputProps: PickersTextFieldSlotProps<PickersInputBaseProps>['input'] = {};
     if (startAdornment || icon || muiInputProps.startAdornment) {
       muiInputProps.startAdornment = (
         <>
@@ -541,6 +541,8 @@ export const PrivateDatePickerInternal = ({
       muiInputProps.endAdornment = (
         <>{endAdornment && <InputAdornment position='end'>{endAdornment}</InputAdornment>}</>
       );
+    } else {
+      muiInputProps.endAdornment = <InputAdornment position='end' />;
     }
     return muiInputProps;
   }, [endAdornment, icon, startAdornment]);
@@ -555,10 +557,11 @@ export const PrivateDatePickerInternal = ({
         size,
         color,
         focused,
+        readOnly: !enableKeyboardInput,
         slotProps: {
           inputLabel: labelShrink ? { shrink: labelShrink } : undefined,
-          input: slotMuiInputProps,
-          htmlInput: slotInputProps,
+          input: slotInputProps,
+          htmlInput: slotHtmlInputProps,
         },
         required,
         fullWidth,
@@ -580,9 +583,10 @@ export const PrivateDatePickerInternal = ({
     size,
     color,
     focused,
+    enableKeyboardInput,
     labelShrink,
-    slotMuiInputProps,
     slotInputProps,
+    slotHtmlInputProps,
     required,
     fullWidth,
     error,
