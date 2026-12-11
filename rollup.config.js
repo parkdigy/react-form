@@ -54,6 +54,7 @@ const getConfig = () => ({
     babel({
       babelHelpers: 'bundled',
       extensions: ['.js', '.jsx', '.ts', '.tsx'],
+      exclude: 'node_modules/**',
       presets: ['@babel/preset-env', '@babel/preset-react', '@babel/preset-typescript'],
       plugins: [
         [

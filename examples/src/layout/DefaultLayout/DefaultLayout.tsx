@@ -18,7 +18,7 @@ const DefaultLayout = () => {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <AdminLayout.DefaultLayout logo='react-hook' menu={menu}>
+      <AdminLayout.DefaultLayout logo='npm-react-admin-layout-template' menu={menu}>
         <MainRouter />
       </AdminLayout.DefaultLayout>
     </ThemeProvider>
