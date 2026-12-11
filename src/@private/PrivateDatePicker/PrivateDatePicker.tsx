@@ -7,8 +7,10 @@ import {
   DesktopDatePicker,
   type DateValidationError,
   type DesktopDatePickerProps,
+  type PickersTextFieldSlotProps,
+  type PickersInputBaseProps,
 } from '@mui/x-date-pickers';
-import { ClickAwayListener, InputAdornment, type InputProps, FormHelperText } from '@mui/material';
+import { ClickAwayListener, InputAdornment, FormHelperText } from '@mui/material';
 import { PIcon, PIconText } from '@pdg/react-component';
 import {
   type PrivateDatePickerProps as Props,
@@ -32,7 +34,6 @@ import {
   type PrivateStaticDatePickerUnit,
 } from '../PrivateStaticDatePicker';
 import { PrivateStyledTooltip } from '../PrivateStyledTooltip';
-import { type InputBaseProps } from '@mui/material/InputBase';
 import './PrivateDatePicker.scss';
 import { empty, notEmpty } from '@pdg/compare';
 import { useAutoUpdateRef, useEventEffect, useFirstSkipChanged, useForwardRef } from '@pdg/react-hook';
@@ -102,9 +103,9 @@ export const PrivateDatePickerInternal = ({
 
   const initValueRef = useAutoUpdateRef(initValue);
   const privateStaticDatePickerRef = useRef<PrivateStaticDatePickerCommands>(null);
-  const textFieldInputRef = useRef<HTMLInputElement>(undefined);
-  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const mouseDownTimeRef = useRef<number>(undefined);
+  const textFieldInputRef = useRef<HTMLInputElement>(null);
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
+  const mouseDownTimeRef = useRef<number>(null);
   const datePickerErrorRef = useRef<DateValidationError>(null);
   const openValueRef = useRef<PrivateDatePickerValue | null>(null);
   const onValidateRef = useAutoUpdateRef(initOnValidate);
@@ -476,7 +477,7 @@ export const PrivateDatePickerInternal = ({
   const handleContainerFocus = useCallback(() => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
-      closeTimeoutRef.current = undefined;
+      closeTimeoutRef.current = null;
     }
   }, []);
 
@@ -484,12 +485,12 @@ export const PrivateDatePickerInternal = ({
   const handleContainerBlur = useCallback(() => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
-      closeTimeoutRef.current = undefined;
+      closeTimeoutRef.current = null;
     }
 
     if (!mouseDownTimeRef.current || new Date().getTime() - mouseDownTimeRef.current > 100) {
       closeTimeoutRef.current = setTimeout(() => {
-        closeTimeoutRef.current = undefined;
+        closeTimeoutRef.current = null;
         setIsOpen(false);
       }, 10);
     }
@@ -499,7 +500,7 @@ export const PrivateDatePickerInternal = ({
   const handleContainerMouseDown = useCallback(() => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
-      closeTimeoutRef.current = undefined;
+      closeTimeoutRef.current = null;
     }
     mouseDownTimeRef.current = new Date().getTime();
   }, []);
@@ -511,7 +512,7 @@ export const PrivateDatePickerInternal = ({
   /** slotInputProps */
   const slotInputProps = useMemo(() => {
     const readOnly = !enableKeyboardInput;
-    const inputProps: InputBaseProps['inputProps'] = {
+    const inputProps: PickersTextFieldSlotProps<PickersInputBaseProps>['htmlInput'] = {
       readOnly,
     };
     if (readOnly) {
@@ -522,7 +523,7 @@ export const PrivateDatePickerInternal = ({
 
   /** slotMuiInputProps */
   const slotMuiInputProps = useMemo(() => {
-    const muiInputProps: InputProps = { endAdornment: undefined };
+    const muiInputProps: PickersTextFieldSlotProps<PickersInputBaseProps>['input'] = { endAdornment: undefined };
     if (startAdornment || icon || muiInputProps.startAdornment) {
       muiInputProps.startAdornment = (
         <>
@@ -554,9 +555,11 @@ export const PrivateDatePickerInternal = ({
         size,
         color,
         focused,
-        InputLabelProps: labelShrink ? { shrink: labelShrink } : undefined,
-        InputProps: slotMuiInputProps,
-        inputProps: slotInputProps,
+        slotProps: {
+          inputLabel: labelShrink ? { shrink: labelShrink } : undefined,
+          input: slotMuiInputProps,
+          htmlInput: slotInputProps,
+        },
         required,
         fullWidth,
         helperText: undefined,

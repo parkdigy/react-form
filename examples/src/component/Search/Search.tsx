@@ -15,7 +15,7 @@ import {
   PSearchCommands,
   PFormToggleButtonGroupItems,
 } from '../../../../src';
-import { FormHelperText, Grid, MenuItem, MenuList } from '@mui/material';
+import { Box, FormHelperText, MenuItem, MenuList, Stack } from '@mui/material';
 import dayjs from 'dayjs';
 import { lv } from '@pdg/data';
 
@@ -65,8 +65,8 @@ const Search = () => {
   );
 
   return (
-    <Grid container direction='column' spacing={2}>
-      <Grid>
+    <Stack spacing={2}>
+      <Box>
         <_Search ref={searchRef} autoSubmit onSubmit={handleSubmit}>
           {leftSearchGroup}
 
@@ -107,8 +107,8 @@ const Search = () => {
           </PSearchGroupRow>
         </_Search>
         <FormHelperText sx={{ ml: 1 }}>autoSubmit=true</FormHelperText>
-      </Grid>
-    </Grid>
+      </Box>
+    </Stack>
   );
 };
 

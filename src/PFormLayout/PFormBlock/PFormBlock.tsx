@@ -1,10 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import classNames from 'classnames';
-import { Collapse, Grid } from '@mui/material';
+import { Box, Collapse, Stack } from '@mui/material';
 import { type PFormBlockProps as Props } from './PFormBlock.types';
 import { PFormContext, useFormState } from '../../PFormContext';
 import PFormDivider from '../PFormDivider';
-import { StyledWrapGrid } from './PFormBlock.style.private';
 import { useFirstSkipChanged } from '@pdg/react-hook';
 
 const PFormBlock = ({
@@ -101,8 +100,8 @@ const PFormBlock = ({
     <PFormContext.Provider
       value={{ ...otherFormState, variant, size, color, spacing, focused, labelShrink, fullWidth }}
     >
-      <Grid ref={ref} size={{ xs: 12 }} className={classNames(className, 'PFormBlock')} style={style} sx={sx}>
-        <Grid container spacing={spacing}>
+      <Box ref={ref} className={classNames(className, 'PFormBlock')} style={style} sx={sx}>
+        <Stack spacing={spacing}>
           {(icon || label || line || collapse) && (
             <PFormDivider
               className='PFormBlock-header'
@@ -121,19 +120,19 @@ const PFormBlock = ({
               onCollapseChange={collapse ? (newCollapseIn) => setCollapseIn(newCollapseIn) : undefined}
             />
           )}
-          <StyledWrapGrid size={{ xs: 12 }}>
+          <Stack>
             <Container {...containerProps}>
-              <Grid container spacing={spacing}>
-                <StyledWrapGrid size={{ xs: 12 }} className='PFormBlock-body'>
-                  <Grid className='PFormBlock-content' container spacing={spacing}>
+              <Stack spacing={spacing}>
+                <Box className='PFormBlock-body'>
+                  <Stack className='PFormBlock-content' spacing={spacing}>
                     {children}
-                  </Grid>
-                </StyledWrapGrid>
-              </Grid>
+                  </Stack>
+                </Box>
+              </Stack>
             </Container>
-          </StyledWrapGrid>
-        </Grid>
-      </Grid>
+          </Stack>
+        </Stack>
+      </Box>
     </PFormContext.Provider>
   );
 };

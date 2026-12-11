@@ -1,12 +1,12 @@
 import React, { type ReactNode } from 'react';
-import { type FormControlProps, type GridProps, type InputLabelProps } from '@mui/material';
+import { type FormControlProps, type InputLabelProps, type StackProps } from '@mui/material';
 import { type PartialPick, type PCommonSxProps, type PFormValue, type PFormValueMap, type PFormValueItemCommands, type PFormValueItemBaseCommands } from '../@types';
 export interface PFormInvalidItemInfo {
     name: string;
     commands: PFormValueItemCommands<any>;
 }
 export type PFormInvalidItems = PFormInvalidItemInfo[];
-export interface PFormProps extends PCommonSxProps, PartialPick<FormControlProps, 'variant' | 'size' | 'color' | 'focused'>, PartialPick<GridProps, 'spacing'> {
+export interface PFormProps extends PCommonSxProps, PartialPick<FormControlProps, 'variant' | 'size' | 'color' | 'focused'>, PartialPick<StackProps, 'spacing'> {
     ref?: React.Ref<PFormCommands>;
     labelShrink?: InputLabelProps['shrink'];
     fullWidth?: boolean;

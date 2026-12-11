@@ -801,8 +801,8 @@ export const PFormDateRangePickerInternal = ({
               </div>
             }
           >
-            <Grid container alignItems='center'>
-              <Grid flex={1}>
+            <Grid container sx={{ alignItems: 'center' }}>
+              <Grid sx={{ flex: 1 }}>
                 <PrivateInputDatePicker
                   {...inputDatePickerProps}
                   style={inputStyle}
@@ -824,7 +824,7 @@ export const PFormDateRangePickerInternal = ({
                 />
               </Grid>
               <Grid sx={{ px: 1 }}>~</Grid>
-              <Grid flex={1}>
+              <Grid sx={{ flex: 1 }}>
                 <PrivateInputDatePicker
                   {...inputDatePickerProps}
                   style={inputStyle}

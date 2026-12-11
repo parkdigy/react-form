@@ -80,7 +80,7 @@ const FormBase = () => {
    * ******************************************************************************************************************/
 
   return (
-    <Box flex={1} style={{ display: 'flex', flexDirection: 'column' }}>
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
       <OutlinedPaper>
         <PForm size='small'>
           <PFormBody>

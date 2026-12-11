@@ -1,5 +1,5 @@
 import React, { type ReactNode } from 'react';
-import { type FormControlProps, type GridProps, type InputLabelProps } from '@mui/material';
+import { type FormControlProps, type InputLabelProps, type StackProps } from '@mui/material';
 import {
   type PartialPick,
   type PCommonSxProps,
@@ -20,7 +20,7 @@ export interface PFormProps
   extends
     PCommonSxProps,
     PartialPick<FormControlProps, 'variant' | 'size' | 'color' | 'focused'>,
-    PartialPick<GridProps, 'spacing'> {
+    PartialPick<StackProps, 'spacing'> {
   ref?: React.Ref<PFormCommands>;
   labelShrink?: InputLabelProps['shrink'];
   fullWidth?: boolean;

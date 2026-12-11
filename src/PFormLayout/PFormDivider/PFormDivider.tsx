@@ -1,6 +1,6 @@
 import React, { type CSSProperties, useCallback, useMemo } from 'react';
 import classNames from 'classnames';
-import { Grid, Box } from '@mui/material';
+import { Box } from '@mui/material';
 import { type PFormDividerProps as Props } from './PFormDivider.types';
 import { useFormState } from '../../PFormContext';
 import { StyledErrorLineBox, StyledLineBox, StyledWarningLineBox } from './PFormDivider.style.private';
@@ -76,7 +76,7 @@ const PFormDivider = ({
    * ******************************************************************************************************************/
 
   return (
-    <Grid ref={ref} size={{ xs: 12 }} style={style} className={classNames(className, 'PFormDivider')} sx={sx}>
+    <Box ref={ref} style={style} className={classNames(className, 'PFormDivider')} sx={sx}>
       <Box
         sx={{
           display: 'flex',
@@ -134,7 +134,7 @@ const PFormDivider = ({
           </PStack>
         )}
       </Box>
-    </Grid>
+    </Box>
   );
 };
 

@@ -8,7 +8,7 @@ const PSearchGroupRow = ({ children, className, ...props }: Props) => {
   return (
     <PFormRow className={classNames(className, 'PSearchGroupRow')} {...props}>
       <PFormCol>
-        <Grid container spacing={1} alignItems='center' flex={1}>
+        <Grid container spacing={1} sx={{ alignItems: 'center', flex: 1 }}>
           {children}
         </Grid>
       </PFormCol>

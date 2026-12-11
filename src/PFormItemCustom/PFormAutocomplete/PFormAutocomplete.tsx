@@ -6,7 +6,6 @@ import {
   type AutocompleteChangeReason,
   type AutocompleteChangeDetails,
   CircularProgress,
-  Box,
 } from '@mui/material';
 import {
   clearTimeoutRef,
@@ -30,6 +29,7 @@ import {
 } from './PFormAutocomplete.types';
 import { useFormState } from '../../PFormContext';
 import { PFormTextField, type PFormTextFieldCommands } from '../../PFormItemTextFieldBase';
+import { PBox } from '@pdg/react-component';
 
 function PFormAutocomplete<
   T extends PFormAutocompleteSingleValue,
@@ -760,9 +760,9 @@ function PFormAutocomplete<
           : onRenderValue
             ? (value, getItemProps) => {
                 return Array.isArray(value) ? null : (
-                  <Box lineHeight={0} {...getItemProps({ index: 0 })}>
+                  <PBox lineHeight={0} {...getItemProps({ index: 0 })}>
                     {onRenderValue(value)}
-                  </Box>
+                  </PBox>
                 );
               }
             : undefined
@@ -770,7 +770,7 @@ function PFormAutocomplete<
       renderInput={(params) => {
         const slotProps = {
           input: {
-            ...params.InputProps,
+            ...params.slotProps.input,
             autoFocus,
             style: {
               paddingTop: variant === 'outlined' && size === 'small' ? 7 : undefined,
@@ -780,24 +780,24 @@ function PFormAutocomplete<
             endAdornment: (
               <>
                 {loading || isOnGetItemLoading ? <CircularProgress color='inherit' size={20} /> : null}
-                {params.InputProps.endAdornment}
+                {params.slotProps.input.endAdornment}
               </>
             ),
           },
           htmlInput: {
-            ...params.inputProps,
+            ...params.slotProps.htmlInput,
             style: {
-              ...params.inputProps?.style,
+              ...params.slotProps.htmlInput?.style,
               ...(variant === 'outlined' && size === 'small' ? { marginTop: 1 } : undefined),
             },
             tabIndex: readOnly || disabled ? -1 : undefined,
             onFocus: (e: FocusEvent<HTMLInputElement>) => {
               onFocusRef.current?.(e);
-              params?.inputProps.onFocus?.(e);
+              params?.slotProps.htmlInput.onFocus?.(e);
             },
             onBlur: (e: FocusEvent<HTMLInputElement>) => {
               onBlurRef.current?.(e);
-              params?.inputProps.onBlur?.(e);
+              params?.slotProps.htmlInput.onBlur?.(e);
             },
           },
         };

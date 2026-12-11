@@ -1,8 +1,13 @@
 import React, { useCallback, useId, useMemo } from 'react';
 import classNames from 'classnames';
 import { type PrivateInputDatePickerProps as Props } from './PrivateInputDatePicker.types';
-import { type InputProps, InputAdornment } from '@mui/material';
-import { DesktopDatePicker, type DesktopDatePickerProps } from '@mui/x-date-pickers';
+import { InputAdornment } from '@mui/material';
+import {
+  DesktopDatePicker,
+  type DesktopDatePickerProps,
+  type PickersInputBaseProps,
+  type PickersTextFieldSlotProps,
+} from '@mui/x-date-pickers';
 import './PrivateInputDatePicker.scss';
 import { PIcon } from '@pdg/react-component';
 import { useAutoUpdateRef } from '@pdg/react-hook';
@@ -80,7 +85,7 @@ const PrivateInputDatePicker = ({
 
   /** slotPropsMuiInputProps */
   const slotPropsMuiInputProps = useMemo(() => {
-    const muiInputProps: InputProps = {
+    const muiInputProps: PickersTextFieldSlotProps<PickersInputBaseProps>['input'] = {
       endAdornment: undefined,
     };
     if (startAdornment || icon || muiInputProps.startAdornment) {
@@ -107,7 +112,7 @@ const PrivateInputDatePicker = ({
 
   /** slotPropsHandleFocus */
   const slotPropsHandleFocus = useCallback(
-    (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    (e: React.FocusEvent<HTMLInputElement>) => {
       onFocusRef.current?.(e);
     },
     [onFocusRef]
@@ -115,7 +120,7 @@ const PrivateInputDatePicker = ({
 
   /** slotPropsHandleBlur */
   const slotPropsHandleBlur = useCallback(
-    (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    (e: React.FocusEvent<HTMLInputElement>) => {
       onBlurRef.current?.(e);
     },
     [onBlurRef]
@@ -136,15 +141,17 @@ const PrivateInputDatePicker = ({
         style,
         sx,
         error,
-        InputProps: slotPropsMuiInputProps,
-        inputProps: readOnly
-          ? {
-              className: 'Mui-disabled',
-              tabIndex: -1,
-            }
-          : undefined,
+        slotProps: {
+          input: slotPropsMuiInputProps,
+          inputLabel: labelShrink ? { shrink: true } : undefined,
+          htmlInput: readOnly
+            ? {
+                className: 'Mui-disabled',
+                tabIndex: -1,
+              }
+            : undefined,
+        },
         inputRef: slotPropsInputRef,
-        InputLabelProps: labelShrink ? { shrink: true } : undefined,
         onFocus: slotPropsHandleFocus,
         onBlur: slotPropsHandleBlur,
       },

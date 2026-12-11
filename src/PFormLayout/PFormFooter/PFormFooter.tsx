@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { type PFormFooterProps as Props } from './PFormFooter.types';
-import { Grid } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import { useFormState } from '../../PFormContext';
 import PFormDivider from '../PFormDivider';
 
@@ -22,16 +22,16 @@ const PFormFooter = ({ children, noLine, hidden }: Props) => {
    * ******************************************************************************************************************/
 
   return (
-    <Grid size={{ xs: 12 }} className='PFormFooter' style={style}>
-      <Grid container spacing={spacing} direction='column'>
+    <Box className='PFormFooter' style={style}>
+      <Stack spacing={spacing}>
         {!noLine && (
-          <Grid size={{ xs: 12 }} sx={{ mt: spacing }}>
+          <Box sx={{ mt: spacing }}>
             <PFormDivider line />
-          </Grid>
+          </Box>
         )}
         {children}
-      </Grid>
-    </Grid>
+      </Stack>
+    </Box>
   );
 };
 

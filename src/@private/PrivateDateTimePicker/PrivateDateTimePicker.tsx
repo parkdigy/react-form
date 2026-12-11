@@ -7,15 +7,11 @@ import {
   type DateTimeValidationError,
   DesktopDateTimePicker,
   type DesktopDateTimePickerProps,
+  type PickersTextFieldSlotProps,
+  type PickersInputBaseProps,
 } from '@mui/x-date-pickers';
 import { useAutoUpdateRef, useEventEffect, useFirstSkipChanged, useForwardRef } from '@pdg/react-hook';
-import {
-  ClickAwayListener,
-  InputAdornment,
-  type InputProps,
-  FormHelperText,
-  type TooltipSlotsAndSlotProps,
-} from '@mui/material';
+import { ClickAwayListener, InputAdornment, FormHelperText, type TooltipSlotsAndSlotProps } from '@mui/material';
 import { PIcon, PIconText } from '@pdg/react-component';
 import {
   type PrivateDateTimePickerProps as Props,
@@ -517,7 +513,7 @@ export const PrivateDateTimePickerInternal = ({
 
   /** slotPropsMuiInputProps */
   const slotPropsMuiInputProps = useMemo(() => {
-    const muiInputProps: InputProps = { endAdornment: undefined };
+    const muiInputProps: PickersTextFieldSlotProps<PickersInputBaseProps>['input'] = { endAdornment: undefined };
     if (startAdornment || icon) {
       muiInputProps.startAdornment = (
         <>
@@ -550,11 +546,13 @@ export const PrivateDateTimePickerInternal = ({
         size,
         color,
         focused,
-        InputLabelProps: labelShrink ? { shrink: true } : undefined,
-        InputProps: slotPropsMuiInputProps,
-        inputProps: {
-          readOnly,
-          tabIndex: readOnly ? -1 : undefined,
+        slotProps: {
+          inputLabel: labelShrink ? { shrink: true } : undefined,
+          input: slotPropsMuiInputProps,
+          htmlInput: {
+            readOnly,
+            tabIndex: readOnly ? -1 : undefined,
+          },
         },
         required,
         fullWidth,

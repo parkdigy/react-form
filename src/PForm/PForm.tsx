@@ -1,4 +1,4 @@
-import React, { useRef, type FormEvent, useCallback, useMemo } from 'react';
+import React, { useRef, type SubmitEvent, useCallback, useMemo } from 'react';
 import classNames from 'classnames';
 import { Box } from '@mui/material';
 import { notEmpty } from '@pdg/compare';
@@ -368,7 +368,7 @@ const PForm = ({
    * ******************************************************************************************************************/
 
   const handleSubmit = useCallback(
-    (e: FormEvent<HTMLFormElement>) => {
+    (e: SubmitEvent<HTMLFormElement>) => {
       e.preventDefault();
 
       if (!disabledRef.current) {

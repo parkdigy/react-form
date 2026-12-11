@@ -2,7 +2,7 @@ import React, { type CSSProperties, useMemo } from 'react';
 import { type PFormBodyProps as Props } from './PFormBody.types';
 import { useResizeDetector } from 'react-resize-detector';
 import { useFormState } from '../../PFormContext';
-import { Grid } from '@mui/material';
+import { Stack } from '@mui/material';
 import { StyledContainerDiv, StyledContentDiv } from './PFormBody.style.private';
 
 const PFormBody = ({ children, hidden, fullHeight: initFullHeight, style: initStyle }: Props) => {
@@ -62,9 +62,9 @@ const PFormBody = ({ children, hidden, fullHeight: initFullHeight, style: initSt
       style={style}
     >
       <StyledContentDiv style={contentStyle}>
-        <Grid container spacing={spacing} direction='column' style={initFullHeight ? { height: '100%' } : undefined}>
+        <Stack spacing={spacing} style={initFullHeight ? { height: '100%' } : undefined}>
           {children}
-        </Grid>
+        </Stack>
       </StyledContentDiv>
     </StyledContainerDiv>
   );

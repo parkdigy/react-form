@@ -16,7 +16,7 @@ import {
   PFormToggleButtonGroupItems,
   PFormAutocomplete,
 } from '../../../../src';
-import { FormHelperText, Grid, MenuItem, MenuList } from '@mui/material';
+import { Box, FormHelperText, MenuItem, MenuList, Stack } from '@mui/material';
 import dayjs from 'dayjs';
 import { lv } from '@pdg/data';
 import { useNavigate } from 'react-router';
@@ -97,8 +97,8 @@ const HashSearch = () => {
   );
 
   return (
-    <Grid container direction='column' spacing={2}>
-      <Grid>
+    <Stack spacing={2}>
+      <Box>
         <_HashSearch ref={searchRef} onSubmit={handleSubmit} onRequestHashChange={handleRequestHashChange}>
           {leftSearchGroup}
 
@@ -136,8 +136,8 @@ const HashSearch = () => {
           </PSearchGroupRow>
         </_HashSearch>
         <FormHelperText sx={{ ml: 1 }}>autoSubmit=true</FormHelperText>
-      </Grid>
-    </Grid>
+      </Box>
+    </Stack>
   );
 };
 

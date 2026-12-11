@@ -6,7 +6,7 @@ import {
   type PFormDateRangePickerTooltipPickerValue,
   type PFormDateRangePickerTooltipPickerDateValue,
 } from './PFormDateRangePickerTooltipPicker.types';
-import { PickersDay, type PickersDayProps, StaticDatePicker } from '@mui/x-date-pickers';
+import { PickerDay, type PickerDayProps, StaticDatePicker } from '@mui/x-date-pickers';
 import { IconButton, type IconButtonProps } from '@mui/material';
 import dayjs, { Dayjs } from 'dayjs';
 import { useFirstSkipChanged, useForwardRef } from '@pdg/react-hook';
@@ -231,7 +231,7 @@ const PFormDateRangePickerTooltipPicker = ({
    * ******************************************************************************************************************/
 
   const handleRenderDay = useCallback(
-    (props: Omit<PickersDayProps, 'ref'>) => {
+    (props: Omit<PickerDayProps, 'ref'>) => {
       const startDate = value[0];
       const endDate = value[1];
 
@@ -245,9 +245,9 @@ const PFormDateRangePickerTooltipPicker = ({
         <div key={props.key} style={{ position: 'relative' }}>
           <div className={classNames('focused-bg', baseClassName, focusedClassName)} />
           <div className={classNames('selected-bg', baseClassName, selectedClassName)} />
-          <PickersDay
+          <PickerDay
             {...props}
-            disableMargin
+            // disableMargin
             selected={props.day.isSame(startDate, 'date') || props.day.isSame(endDate, 'date')}
             onMouseEnter={
               value[0] || value[1] ? () => onMouseEnterPickersDay && onMouseEnterPickersDay(props.day) : undefined

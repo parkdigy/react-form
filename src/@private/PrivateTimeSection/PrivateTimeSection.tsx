@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { type PrivateTimeSectionProps as Props } from './PrivateTimeSection.types';
-import { Button, Grid } from '@mui/material';
+import { Box, Button, Grid, Stack } from '@mui/material';
 import dayjs from 'dayjs';
 import PrivateTimeSelect from '../PrivateTimeSelect';
 import { isDateAvailable } from '../../@util.private';
@@ -91,13 +91,13 @@ export const PrivateTimeSection = ({
 
   return (
     <Grid className='time'>
-      <Grid container direction='column' className='time-container'>
-        <Grid className='time-title'>
+      <Stack className='time-container'>
+        <Box className='time-title'>
           {time === 'hour' && (value ? value.format('HH시') : '00시')}
           {time === 'minute' && (value ? value.format('HH시 mm분') : '00시 00분')}
           {time === 'second' && (value ? value.format('HH시 mm분 ss초') : '00시 00분 00초')}
-        </Grid>
-        <Grid className='time-select-wrap'>
+        </Box>
+        <Box className='time-select-wrap'>
           <Grid container style={{ height: '100%' }}>
             <Grid style={{ position: 'relative', width }}>
               <PrivateTimeSelect
@@ -151,15 +151,15 @@ export const PrivateTimeSection = ({
               </Grid>
             )}
           </Grid>
-        </Grid>
+        </Box>
         {onClose && (
-          <Grid className='action-buttons'>
+          <Box className='action-buttons'>
             <Button variant='text' onClick={onClose}>
               닫기
             </Button>
-          </Grid>
+          </Box>
         )}
-      </Grid>
+      </Stack>
     </Grid>
   );
 };

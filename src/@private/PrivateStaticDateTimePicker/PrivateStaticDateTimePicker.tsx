@@ -5,8 +5,8 @@ import {
   type PrivateStaticDateTimePickerProps as Props,
   type TimeSelectScrollToDateUnit,
 } from './PrivateStaticDateTimePicker.types';
-import { PickersDay, type PickersDayProps, StaticDateTimePicker } from '@mui/x-date-pickers';
-import { Button, Grid, Icon, IconButton, type IconButtonProps } from '@mui/material';
+import { PickerDay, type PickerDayProps, StaticDateTimePicker } from '@mui/x-date-pickers';
+import { Box, Button, Grid, Icon, IconButton, type IconButtonProps, Stack } from '@mui/material';
 import dayjs, { Dayjs } from 'dayjs';
 import { PrivateYearSelect } from '../PrivateYearSelect';
 import { PrivateMonthSelect } from '../PrivateMonthSelect';
@@ -159,8 +159,8 @@ const PrivateStaticDateTimePicker = ({
   );
 
   const handleRenderDay = useCallback(
-    (props: Omit<PickersDayProps, 'ref'>) => {
-      return <PickersDay {...props} selected={props.day.isSame(value, 'date')} />;
+    (props: Omit<PickerDayProps, 'ref'>) => {
+      return <PickerDay {...props} selected={props.day.isSame(value, 'date')} />;
     },
     [value]
   );
@@ -221,10 +221,10 @@ const PrivateStaticDateTimePicker = ({
     <Grid container className={classNames('PrivateStaticDateTimePicker', type)}>
       {type !== 'time' && (
         <Grid>
-          <Grid container direction='column'>
-            <Grid sx={{ p: 2, width: '100%' }}>
+          <Stack>
+            <Box sx={{ p: 2, width: '100%' }}>
               <Grid container className='month-change-arrow-wrap'>
-                <Grid flex={1} className='month-title-container'>
+                <Grid sx={{ flex: 1 }} className='month-title-container'>
                   <div className='month-title-wrap'>
                     <div className='month-title'>
                       <Button
@@ -273,8 +273,8 @@ const PrivateStaticDateTimePicker = ({
                   </Grid>
                 )}
               </Grid>
-            </Grid>
-            <Grid style={{ position: 'relative' }}>
+            </Box>
+            <Box style={{ position: 'relative' }}>
               <StaticDateTimePicker
                 {...props}
                 value={activeMonthValue}
@@ -323,8 +323,8 @@ const PrivateStaticDateTimePicker = ({
                   onSelect={handleMonthSelect}
                 />
               )}
-            </Grid>
-            <Grid className='action-buttons'>
+            </Box>
+            <Box className='action-buttons'>
               {getActionButton(
                 dayjs()
                   .startOf('d')
@@ -360,8 +360,8 @@ const PrivateStaticDateTimePicker = ({
                   .set('second', value ? value.second() : 0),
                 '오늘'
               )}
-            </Grid>
-          </Grid>
+            </Box>
+          </Stack>
         </Grid>
       )}
       {time && (

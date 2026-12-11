@@ -77,9 +77,11 @@ const PSearchGroup = ({
         container
         wrap='wrap'
         spacing={spacing}
-        justifyContent={align === undefined || align === 'left' ? 'start' : align === 'center' ? 'center' : 'end'}
-        alignItems='start'
-        style={style}
+        style={{
+          ...style,
+          alignItems: 'center',
+          justifyContent: align === undefined || align === 'left' ? 'start' : align === 'center' ? 'center' : 'end',
+        }}
         sx={sx}
       >
         {React.Children.map(children, (child) => {

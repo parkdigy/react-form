@@ -166,7 +166,7 @@ const PFormCol = ({
             </div>
           )}
           <div className='FormCol-content'>
-            <StyledContentContainerBox gap={formColGap}>{children}</StyledContentContainerBox>
+            <StyledContentContainerBox sx={{ gap: formColGap }}>{children}</StyledContentContainerBox>
           </div>
           {helperText && (
             <div className='FormCol-helper-text'>

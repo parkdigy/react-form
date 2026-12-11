@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import classNames from 'classnames';
-import { FormHelperText, Grid } from '@mui/material';
+import { Box, FormHelperText, Grid } from '@mui/material';
 import { type PFormRowProps as Props, type PFormColsInRowMap } from './PFormRow.types';
 import { useFormState } from '../../PFormContext';
 import PFormDivider from '../PFormDivider';
@@ -148,7 +148,7 @@ const PFormRow = ({
         onRemoveFormCol: handleRemoveFormCol,
       }}
     >
-      <Grid ref={ref} size={{ xs: 12 }} className={classNames(className, 'PFormRow')} style={style} sx={sx}>
+      <Box ref={ref} className={classNames(className, 'PFormRow')} style={style} sx={sx}>
         <Grid container spacing={spacing} style={fullHeight ? { height: '100%' } : undefined}>
           {(icon || label || line) && (
             <PFormDivider
@@ -186,7 +186,7 @@ const PFormRow = ({
             )}
           </StyledWrapGrid>
         </Grid>
-      </Grid>
+      </Box>
     </PFormContextProvider>
   );
 };

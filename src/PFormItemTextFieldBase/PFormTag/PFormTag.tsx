@@ -1,7 +1,12 @@
 import React, { useState, useCallback, type ReactNode } from 'react';
 import classNames from 'classnames';
 import { Autocomplete, type AutocompleteRenderInputParams, Chip, type InputLabelProps } from '@mui/material';
-import { type PFormTagProps as Props, type PFormTagExtraCommands, type PFormTagValue, type PFormTagCommands } from './PFormTag.types';
+import {
+  type PFormTagProps as Props,
+  type PFormTagExtraCommands,
+  type PFormTagValue,
+  type PFormTagCommands,
+} from './PFormTag.types';
 import { type PFormTextCommands } from '../PFormText';
 import { empty, equal, notEmpty } from '@pdg/compare';
 import { useFormState } from '../../PFormContext';
@@ -308,7 +313,7 @@ const PFormTag = ({
   const handleRenderInput = useCallback(
     (params: AutocompleteRenderInputParams) => {
       const htmlInputProps = {
-        ...params.inputProps,
+        ...params.slotProps.htmlInput,
         className: classNames('PFormTag-Input', readOnly && 'Mui-disabled'),
         readOnly,
         tabIndex: readOnly ? -1 : undefined,
@@ -331,8 +336,8 @@ const PFormTag = ({
           ...slotProps,
           inputLabel: {
             ...slotProps?.inputLabel,
-            htmlFor: (params.InputLabelProps as InputLabelProps).htmlFor,
-            id: params.InputLabelProps.id,
+            htmlFor: (params.slotProps.inputLabel as InputLabelProps).htmlFor,
+            id: params.slotProps.inputLabel.id,
           },
           input: {
             ...slotProps?.input,
@@ -342,9 +347,9 @@ const PFormTag = ({
                 ? { paddingTop: 7, paddingBottom: 6, marginTop: -2 }
                 : undefined),
             },
-            className: params.InputProps.className,
-            ref: params.InputProps.ref,
-            startAdornment: params.InputProps.startAdornment,
+            className: params.slotProps.input.className,
+            ref: params.slotProps.input.ref,
+            startAdornment: params.slotProps.input.startAdornment,
           },
           htmlInput: {
             ...slotProps?.htmlInput,

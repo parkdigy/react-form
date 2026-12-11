@@ -9,7 +9,7 @@ import {
   type PFormDateRangePickerTooltipPickerCommands,
   type PFormDateRangePickerTooltipPickerDateValue,
 } from './PFormDateRangePickerTooltipPicker';
-import { Button, darken, Grid, Icon, IconButton, useTheme } from '@mui/material';
+import { Button, darken, Grid, Icon, IconButton, Stack, useTheme } from '@mui/material';
 import dayjs, { Dayjs } from 'dayjs';
 import {
   getAvailableDate,
@@ -319,24 +319,22 @@ const PFormDateRangePickerTooltipPickerContainer = ({
 
   return (
     <div className='PFormDateRangePickerTooltipPickerContainer'>
-      <Grid container direction='column'>
+      <Stack>
         {!yearSelectOpen && !monthSelectOpen && (
-          <Grid>
-            <Grid container className='month-change-arrow-wrap'>
-              <Grid size={{ xs: 6 }}>
-                <IconButton onClick={previousMonth}>
-                  <Icon>keyboard_arrow_left</Icon>
-                </IconButton>
-              </Grid>
-              <Grid size={{ xs: 6 }}>
-                <IconButton onClick={nextMonth}>
-                  <Icon>keyboard_arrow_right</Icon>
-                </IconButton>
-              </Grid>
+          <Grid container className='month-change-arrow-wrap'>
+            <Grid size={{ xs: 6 }}>
+              <IconButton onClick={previousMonth}>
+                <Icon>keyboard_arrow_left</Icon>
+              </IconButton>
+            </Grid>
+            <Grid size={{ xs: 6 }}>
+              <IconButton onClick={nextMonth}>
+                <Icon>keyboard_arrow_right</Icon>
+              </IconButton>
             </Grid>
           </Grid>
         )}
-        <Grid onMouseLeave={() => setFocusedDate(undefined)}>
+        <div onMouseLeave={() => setFocusedDate(undefined)}>
           <div style={{ display: 'flex' }}>
             <div style={{ flex: 1 }}>{getMonthTitle(0)}</div>
             <div style={{ flex: 1, borderLeft: '1px solid #efefef' }}>{getMonthTitle(1)}</div>
@@ -345,7 +343,7 @@ const PFormDateRangePickerTooltipPickerContainer = ({
             )}
           </div>
           <div className='date-picker-wrap'>
-            <Grid container flexWrap='nowrap'>
+            <Grid container sx={{ flexWrap: 'nowrap' }}>
               <Grid>
                 <PFormDateRangePickerTooltipPicker
                   {...customDatePickerProps}
@@ -422,8 +420,7 @@ const PFormDateRangePickerTooltipPickerContainer = ({
                     const isToday = today.year() === months[yearMonthSelectIndex].year() && m === today.month();
                     const isActive = m === months[yearMonthSelectIndex].month();
                     const isSelected =
-                      selectedValue?.year() === months[yearMonthSelectIndex].year() &&
-                      m === selectedValue?.month();
+                      selectedValue?.year() === months[yearMonthSelectIndex].year() && m === selectedValue?.month();
                     const ym = months[yearMonthSelectIndex].year() * 100 + (m + 1);
                     const disabled = !isDateAvailable(dayjs(ym.toString(), 'YYYYMM'), availableDate, 'month');
 
@@ -455,11 +452,11 @@ const PFormDateRangePickerTooltipPickerContainer = ({
               </div>
             )}
           </div>
-        </Grid>
+        </div>
         <Grid className='action-buttons' style={{ borderTop: '1px solid #efefef', padding: 10, textAlign: 'right' }}>
           {actionButtons}
         </Grid>
-      </Grid>
+      </Stack>
     </div>
   );
 };
