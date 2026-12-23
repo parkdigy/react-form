@@ -2867,9 +2867,9 @@ function PFormTextField(t0) {
         }
       }
       if (onValidateRef.current) {
-        var validateResult = onValidateRef.current(value);
-        if (validateResult != null && validateResult !== true) {
-          setErrorErrorHelperText(true, validateResult);
+        var onValidateResult = onValidateRef.current(value);
+        if (onValidateResult != null && onValidateResult !== true) {
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -3913,7 +3913,7 @@ var PFormTag = function PFormTag(t0) {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -6862,7 +6862,7 @@ var PFormCheckbox = function PFormCheckbox(t0) {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(checked);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -7773,7 +7773,7 @@ function PFormRadioGroup(t0) {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -9009,7 +9009,7 @@ function _temp$i() {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value_0);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -10070,7 +10070,7 @@ function _temp$h(res, t0) {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -10747,7 +10747,7 @@ function _temp$g() {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -11580,7 +11580,7 @@ function _temp$f() {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value_0);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -22432,7 +22432,7 @@ var PFormDateRangePickerInternal = function PFormDateRangePickerInternal(t0) {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -22620,7 +22620,7 @@ var PFormDateRangePickerInternal = function PFormDateRangePickerInternal(t0) {
         return;
       }
       var finalValue_0;
-      bb336: switch (selectType_0) {
+      bb340: switch (selectType_0) {
         case "start":
           {
             var _value_0$;
@@ -22649,7 +22649,7 @@ var PFormDateRangePickerInternal = function PFormDateRangePickerInternal(t0) {
             if (fromInput && newValue_4) {
               activeMonth(newValue_4);
             }
-            break bb336;
+            break bb340;
           }
         case "end":
           {
@@ -22720,11 +22720,11 @@ var PFormDateRangePickerInternal = function PFormDateRangePickerInternal(t0) {
       } else {
         handleValueChange(selectType_1, newValue_5, true);
       }
-      bb476: switch (selectType_1) {
+      bb480: switch (selectType_1) {
         case "start":
           {
             setFromError(error_3);
-            break bb476;
+            break bb480;
           }
         case "end":
           {
@@ -22795,11 +22795,11 @@ var PFormDateRangePickerInternal = function PFormDateRangePickerInternal(t0) {
       setopen(true);
       setSelectType(selectType_2);
       if (startValue && endValue) {
-        bb507: switch (selectType_2) {
+        bb511: switch (selectType_2) {
           case "start":
             {
               activeMonth(startValue);
-              break bb507;
+              break bb511;
             }
           case "end":
             {
@@ -24029,7 +24029,7 @@ var PFormFile = function PFormFile(t0) {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -25353,7 +25353,7 @@ var PFormMonthPickerInternal = function PFormMonthPickerInternal(t0) {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -26633,7 +26633,7 @@ var PFormMonthRangePickerInternal = function PFormMonthRangePickerInternal(t0) {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -28112,7 +28112,7 @@ var PFormYearPickerInternal = function PFormYearPickerInternal(t0) {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -29163,7 +29163,7 @@ var getFinalValue = function getFinalValue(value) {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -30394,7 +30394,7 @@ var PFormYearRangePicker = function PFormYearRangePicker(props) {
       if (onValidateRef.current) {
         var onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }

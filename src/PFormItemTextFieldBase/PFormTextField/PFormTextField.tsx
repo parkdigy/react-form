@@ -3,7 +3,11 @@ import classNames from 'classnames';
 import { Box, IconButton, InputAdornment, TextField, type TextFieldProps } from '@mui/material';
 import { useAutoUpdateRef, useFirstSkipChanged, useForwardRef } from '@pdg/react-hook';
 import { empty, notEmpty } from '@pdg/compare';
-import { type PFormTextFieldProps, type PFormTextFieldCommands, type PFormTextFieldValue } from './PFormTextField.types';
+import {
+  type PFormTextFieldProps,
+  type PFormTextFieldCommands,
+  type PFormTextFieldValue,
+} from './PFormTextField.types';
 import { useFormState } from '../../PFormContext';
 import { PIcon } from '@pdg/react-component';
 import { type InputProps as StandardInputProps } from '@mui/material/Input';
@@ -201,9 +205,9 @@ function PFormTextField<T = PFormTextFieldValue, AllowUndefinedValue extends boo
         }
       }
       if (onValidateRef.current) {
-        const validateResult = onValidateRef.current(value);
-        if (validateResult != null && validateResult !== true) {
-          setErrorErrorHelperText(true, validateResult);
+        const onValidateResult = onValidateRef.current(value);
+        if (onValidateResult != null && onValidateResult !== true) {
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
@@ -438,12 +442,7 @@ function PFormTextField<T = PFormTextFieldValue, AllowUndefinedValue extends boo
         <>
           {clear && !readOnly && !disabled && (
             <InputAdornment className={classNames('clear-icon-button-wrap', showClear && 'show')} position='end'>
-              <IconButton
-                className={'clear-icon-button'}
-                size='small'
-                tabIndex={-1}
-                onClick={handleClear}
-              >
+              <IconButton className={'clear-icon-button'} size='small' tabIndex={-1} onClick={handleClear}>
                 <PIcon size='inherit'>ClearRounded</PIcon>
               </IconButton>
             </InputAdornment>
@@ -455,17 +454,7 @@ function PFormTextField<T = PFormTextFieldValue, AllowUndefinedValue extends boo
     }
 
     return newProps;
-  }, [
-    clear,
-    disabled,
-    endAdornment,
-    handleClear,
-    icon,
-    initSlotProps?.input,
-    readOnly,
-    showClear,
-    startAdornment,
-  ]);
+  }, [clear, disabled, endAdornment, handleClear, icon, initSlotProps?.input, readOnly, showClear, startAdornment]);
 
   /** slotProps */
   const slotProps = useMemo(() => {

@@ -220,7 +220,7 @@ export const PFormYearRangePickerInternal = ({
       if (onValidateRef.current) {
         const onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }

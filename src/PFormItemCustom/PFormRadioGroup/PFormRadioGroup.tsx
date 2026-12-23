@@ -1,4 +1,13 @@
-import React, { useState, useCallback, useRef, type ReactNode, useId, type ChangeEvent, useMemo, type CSSProperties } from 'react';
+import React, {
+  useState,
+  useCallback,
+  useRef,
+  type ReactNode,
+  useId,
+  type ChangeEvent,
+  useMemo,
+  type CSSProperties,
+} from 'react';
 import classNames from 'classnames';
 import { useResizeDetector } from 'react-resize-detector';
 import { RadioGroup, FormControlLabel, Radio, useTheme, CircularProgress } from '@mui/material';
@@ -239,7 +248,7 @@ function PFormRadioGroup<
       if (onValidateRef.current) {
         const onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }

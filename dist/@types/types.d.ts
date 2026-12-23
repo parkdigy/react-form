@@ -128,5 +128,5 @@ export interface PFormValueItemProps<T, AllowUndefinedValue extends boolean = tr
     helperText?: ReactNode;
     data?: PFormValueItemData;
     onChange?: (value: V) => void;
-    onValidate?: (value: V) => true | string;
+    onValidate?: (value: V) => boolean | string;
 }

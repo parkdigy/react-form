@@ -4,7 +4,11 @@ import { Editor } from '@tinymce/tinymce-react';
 import { Skeleton } from '@mui/material';
 import { useAutoUpdateRef, useFirstSkipChanged, useForwardRef } from '@pdg/react-hook';
 import { empty, ifEmpty } from '@pdg/compare';
-import { type PFormTextEditorProps as Props, type PFormTextEditorCommands, type PFormTextEditorValue } from './PFormTextEditor.types';
+import {
+  type PFormTextEditorProps as Props,
+  type PFormTextEditorCommands,
+  type PFormTextEditorValue,
+} from './PFormTextEditor.types';
 import PFormItemBase from '../PFormItemBase';
 import { useFormState } from '../../PFormContext';
 import { getFinalValue } from './PFormTextEditor.function.private';
@@ -172,7 +176,7 @@ const PFormTextEditor = ({
       if (onValidateRef.current) {
         const onValidateResult = onValidateRef.current(value);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }

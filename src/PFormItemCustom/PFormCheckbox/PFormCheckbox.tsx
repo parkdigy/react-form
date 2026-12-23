@@ -187,7 +187,7 @@ const PFormCheckbox = ({
       if (onValidateRef.current) {
         const onValidateResult = onValidateRef.current(checked);
         if (onValidateResult != null && onValidateResult !== true) {
-          setErrorErrorHelperText(true, onValidateResult);
+          setErrorErrorHelperText(true, onValidateResult === false ? undefined : onValidateResult);
           return false;
         }
       }
