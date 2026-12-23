@@ -84,7 +84,8 @@ const options = {
     clean: isProduction,
     publicPath: isProduction ? `/${repositoryName}/examples/dist/` : '/',
     filename: '[name].[chunkhash].js',
-    chunkFilename: 'chunks/[name].[chunkhash].js',
+    cssFilename: isProduction ? '[name].[chunkhash].css' : '[name].css',
+    cssChunkFilename: isProduction ? 'chunks/[name].[chunkhash].css' : 'chunks/[name].css',
   },
   devServer: {
     port: 9801,
