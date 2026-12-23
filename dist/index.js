@@ -3388,7 +3388,7 @@ function PFormTextField(t0) {
   }
   var t47 = initInputRef ? initInputRef : inputRef;
   var t48 = !width && fullWidth;
-  var t49 = formColWithHelperText ? undefined : error ? errorHelperText : helperText;
+  var t49 = formColWithHelperText ? undefined : error && !!errorHelperText ? errorHelperText : helperText;
   var t50;
   if ($[206] !== color || $[207] !== disabled || $[208] !== error || $[209] !== handleBlur || $[210] !== handleChange || $[211] !== handleKeyDown || $[212] !== multiline || $[213] !== name || $[214] !== placeholder || $[215] !== props || $[216] !== required || $[217] !== select || $[218] !== size || $[219] !== slotProps || $[220] !== style || $[221] !== t43 || $[222] !== t44 || $[223] !== t46 || $[224] !== t47 || $[225] !== t48 || $[226] !== t49 || $[227] !== value_0 || $[228] !== variant) {
     t50 = /*#__PURE__*/React.createElement(material.TextField, _extends({}, props, {
@@ -4268,7 +4268,7 @@ var PFormTag = function PFormTag(t0) {
             } : undefined)
           })
         }),
-        helperText: error ? errorHelperText : helperText,
+        helperText: error && !!errorHelperText ? errorHelperText : helperText,
         allowSpace: allowSpace,
         onAppendTag: appendTag
       }, props);
@@ -9780,7 +9780,7 @@ function _temp$i() {
   } else {
     t69 = $[214];
   }
-  var t70 = error ? errorHelperText : helperText;
+  var t70 = error && !!errorHelperText ? errorHelperText : helperText;
   var t71;
   if ($[215] === Symbol["for"]("react.memo_cache_sentinel")) {
     t71 = {
@@ -15540,7 +15540,7 @@ var PrivateDatePickerInternal = function PrivateDatePickerInternal(t0) {
   }
   var slotProps = t58;
   if (embedded) {
-    var _t7 = !formColWithHelperText ? error ? errorHelperText : helperText : undefined;
+    var _t7 = !formColWithHelperText ? error && !!errorHelperText ? errorHelperText : helperText : undefined;
     var _t8;
     if ($[212] !== time) {
       _t8 = function _t8() {
@@ -15870,7 +15870,7 @@ var PrivateDatePickerInternal = function PrivateDatePickerInternal(t0) {
       style: {
         marginLeft: variant === "standard" ? 0 : 14
       }
-    }, error ? errorHelperText : helperText);
+    }, error && !!errorHelperText ? errorHelperText : helperText);
     $[310] = error;
     $[311] = errorHelperText;
     $[312] = formColWithHelperText;
@@ -17673,7 +17673,7 @@ var PrivateDateTimePickerInternal = function PrivateDateTimePickerInternal(t0) {
   }
   var tooltipSlotProps = t64;
   if (embedded) {
-    var _t8 = !formColWithHelperText ? error ? errorHelperText : helperText : undefined;
+    var _t8 = !formColWithHelperText ? error && !!errorHelperText ? errorHelperText : helperText : undefined;
     var _t9;
     if ($[225] !== time) {
       _t9 = function _t9() {
@@ -17895,16 +17895,16 @@ var PrivateDateTimePickerInternal = function PrivateDateTimePickerInternal(t0) {
     t78 = function t78(reason, v) {
       if (disablePast) {
         var formatStr;
-        bb444: switch (time) {
+        bb448: switch (time) {
           case "hour":
             {
               formatStr = "YYYY-MM-DD HH";
-              break bb444;
+              break bb448;
             }
           case "minute":
             {
               formatStr = "YYYY-MM-DD HH:mm";
-              break bb444;
+              break bb448;
             }
           case "second":
             {
@@ -18006,7 +18006,7 @@ var PrivateDateTimePickerInternal = function PrivateDateTimePickerInternal(t0) {
       style: {
         marginLeft: variant === "standard" ? 0 : 14
       }
-    }, error ? errorHelperText : helperText);
+    }, error && !!errorHelperText ? errorHelperText : helperText);
     $[321] = error;
     $[322] = errorHelperText;
     $[323] = formColWithHelperText;
@@ -23159,7 +23159,7 @@ var PFormDateRangePickerInternal = function PFormDateRangePickerInternal(t0) {
   }
   var inputStyle = t62;
   if (embedded) {
-    var _t = !formColWithHelperText ? error ? errorHelperText : helperText : undefined;
+    var _t = !formColWithHelperText ? error && !!errorHelperText ? errorHelperText : helperText : undefined;
     var _t2;
     if ($[178] === Symbol["for"]("react.memo_cache_sentinel")) {
       _t2 = {
@@ -23559,7 +23559,7 @@ var PFormDateRangePickerInternal = function PFormDateRangePickerInternal(t0) {
       style: {
         marginLeft: variant === "standard" ? 0 : 14
       }
-    }, error ? errorHelperText : fromError ? fromErrorHelperText : toError ? toErrorHelperText : helperText);
+    }, error && !!errorHelperText ? errorHelperText : fromError ? fromErrorHelperText : toError ? toErrorHelperText : helperText);
     $[280] = error;
     $[281] = errorHelperText;
     $[282] = formColWithHelperText;
@@ -26085,7 +26085,7 @@ var PFormMonthPickerInternal = function PFormMonthPickerInternal(t0) {
     if ($[182] !== error || $[183] !== errorHelperText || $[184] !== formColWithHelperText || $[185] !== helperText) {
       _t1 = !formColWithHelperText && (!!helperText || error && !!errorHelperText) && /*#__PURE__*/React.createElement(material.FormHelperText, {
         error: error
-      }, error ? errorHelperText : helperText);
+      }, error && !!errorHelperText ? errorHelperText : helperText);
       $[182] = error;
       $[183] = errorHelperText;
       $[184] = formColWithHelperText;
@@ -26290,7 +26290,7 @@ var PFormMonthPickerInternal = function PFormMonthPickerInternal(t0) {
       style: {
         marginLeft: variant === "standard" ? 0 : 14
       }
-    }, error ? errorHelperText : helperText);
+    }, error && !!errorHelperText ? errorHelperText : helperText);
     $[239] = error;
     $[240] = errorHelperText;
     $[241] = formColWithHelperText;
@@ -27473,7 +27473,7 @@ var PFormMonthRangePickerInternal = function PFormMonthRangePickerInternal(t0) {
   }
   var inputStyle = t78;
   if (embedded) {
-    var _t = !formColWithHelperText ? error ? errorHelperText : helperText : undefined;
+    var _t = !formColWithHelperText ? error && !!errorHelperText ? errorHelperText : helperText : undefined;
     var _t2;
     if ($[222] === Symbol["for"]("react.memo_cache_sentinel")) {
       _t2 = {
@@ -27847,7 +27847,7 @@ var PFormMonthRangePickerInternal = function PFormMonthRangePickerInternal(t0) {
       style: {
         marginLeft: variant === "standard" ? 0 : 14
       }
-    }, error ? errorHelperText : fromError ? fromErrorHelperText : toError ? toErrorHelperText : helperText);
+    }, error && !!errorHelperText ? errorHelperText : fromError ? fromErrorHelperText : toError ? toErrorHelperText : helperText);
     $[318] = error;
     $[319] = errorHelperText;
     $[320] = formColWithHelperText;
@@ -28578,7 +28578,7 @@ var PFormYearPickerInternal = function PFormYearPickerInternal(t0) {
   }
   var valueDate = t49;
   if (embedded) {
-    var _t = !formColWithHelperText ? error ? errorHelperText : helperText : undefined;
+    var _t = !formColWithHelperText ? error && !!errorHelperText ? errorHelperText : helperText : undefined;
     var _t2;
     if ($[118] === Symbol["for"]("react.memo_cache_sentinel")) {
       _t2 = {
@@ -28833,7 +28833,7 @@ var PFormYearPickerInternal = function PFormYearPickerInternal(t0) {
       style: {
         marginLeft: variant === "standard" ? 0 : 14
       }
-    }, error ? errorHelperText : helperText);
+    }, error && !!errorHelperText ? errorHelperText : helperText);
     $[192] = error;
     $[193] = errorHelperText;
     $[194] = formColWithHelperText;
@@ -29812,7 +29812,7 @@ var getFinalValue = function getFinalValue(value) {
   }
   var privateInputDatePickerProps = t62;
   if (embedded) {
-    var _t = !formColWithHelperText ? error ? errorHelperText : helperText : undefined;
+    var _t = !formColWithHelperText ? error && !!errorHelperText ? errorHelperText : helperText : undefined;
     var _t2;
     if ($[184] === Symbol["for"]("react.memo_cache_sentinel")) {
       _t2 = {
@@ -30158,7 +30158,7 @@ var getFinalValue = function getFinalValue(value) {
       style: {
         marginLeft: variant === "standard" ? 0 : 14
       }
-    }, error ? errorHelperText : fromError ? fromErrorHelperText : toError ? toErrorHelperText : helperText);
+    }, error && !!errorHelperText ? errorHelperText : fromError ? fromErrorHelperText : toError ? toErrorHelperText : helperText);
     $[266] = error;
     $[267] = errorHelperText;
     $[268] = formColWithHelperText;

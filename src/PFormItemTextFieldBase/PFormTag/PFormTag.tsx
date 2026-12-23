@@ -361,7 +361,7 @@ const PFormTag = ({
             },
           },
         },
-        helperText: error ? errorHelperText : helperText,
+        helperText: error && !!errorHelperText ? errorHelperText : helperText,
         allowSpace,
         onAppendTag: appendTag,
         ...props,

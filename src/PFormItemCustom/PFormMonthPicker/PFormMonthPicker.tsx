@@ -524,7 +524,7 @@ export const PFormMonthPickerInternal = ({
           />
         </fieldset>
         {!formColWithHelperText && (!!helperText || (error && !!errorHelperText)) && (
-          <FormHelperText error={error}>{error ? errorHelperText : helperText}</FormHelperText>
+          <FormHelperText error={error}>{error && !!errorHelperText ? errorHelperText : helperText}</FormHelperText>
         )}
       </Box>
     );
@@ -600,7 +600,7 @@ export const PFormMonthPickerInternal = ({
           </PrivateStyledTooltip>
           {!formColWithHelperText && (!!helperText || (error && !!errorHelperText)) && (
             <FormHelperText error={error} style={{ marginLeft: variant === 'standard' ? 0 : 14 }}>
-              {error ? errorHelperText : helperText}
+              {error && !!errorHelperText ? errorHelperText : helperText}
             </FormHelperText>
           )}
         </div>

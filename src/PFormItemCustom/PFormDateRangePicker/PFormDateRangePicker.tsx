@@ -719,7 +719,7 @@ export const PFormDateRangePickerInternal = ({
           hidden={hidden}
           fullWidth={fullWidth}
           error={error}
-          helperText={!formColWithHelperText ? (error ? errorHelperText : helperText) : undefined}
+          helperText={!formColWithHelperText ? (error && !!errorHelperText ? errorHelperText : helperText) : undefined}
           pickerRef={embeddedRef}
           className={className}
           style={initStyle}
@@ -856,7 +856,13 @@ export const PFormDateRangePickerInternal = ({
                 error={error || fromError || toError}
                 style={{ marginLeft: variant === 'standard' ? 0 : 14 }}
               >
-                {error ? errorHelperText : fromError ? fromErrorHelperText : toError ? toErrorHelperText : helperText}
+                {error && !!errorHelperText
+                  ? errorHelperText
+                  : fromError
+                    ? fromErrorHelperText
+                    : toError
+                      ? toErrorHelperText
+                      : helperText}
               </FormHelperText>
             )}
         </div>

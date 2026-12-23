@@ -430,7 +430,7 @@ export const PFormYearPickerInternal = ({
           hidden={hidden}
           fullWidth={fullWidth}
           error={error}
-          helperText={!formColWithHelperText ? (error ? errorHelperText : helperText) : undefined}
+          helperText={!formColWithHelperText ? (error && !!errorHelperText ? errorHelperText : helperText) : undefined}
           pickerRef={embeddedRef}
           className={className}
           style={initStyle}
@@ -529,7 +529,7 @@ export const PFormYearPickerInternal = ({
           </PrivateStyledTooltip>
           {!formColWithHelperText && (!!helperText || (error && !!errorHelperText)) && (
             <FormHelperText error={error} style={{ marginLeft: variant === 'standard' ? 0 : 14 }}>
-              {error ? errorHelperText : helperText}
+              {error && !!errorHelperText ? errorHelperText : helperText}
             </FormHelperText>
           )}
         </div>

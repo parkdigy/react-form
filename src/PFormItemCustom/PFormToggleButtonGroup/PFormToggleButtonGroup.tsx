@@ -750,7 +750,7 @@ function PFormToggleButtonGroup<
       required={required}
       fullWidth={fullWidth}
       error={error}
-      helperText={error ? errorHelperText : helperText}
+      helperText={error && !!errorHelperText ? errorHelperText : helperText}
       helperTextProps={{ style: { marginLeft: 2 } }}
       errorHelperText={errorHelperText}
       errorHelperTextProps={{ style: { marginLeft: 2 } }}
