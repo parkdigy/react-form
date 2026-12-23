@@ -18,6 +18,13 @@
     .input-file-wrap {
       display: flex;
 
+      .input-file-btn {
+        > div {
+          display: flex;
+          flex-direction: row;
+          align-items: stretch;
+        }
+      }
       .input-file-btn:not(.hidden-label) {
         .PIcon {
           margin-left: -3px;
