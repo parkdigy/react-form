@@ -276,6 +276,7 @@ const FormItemStyling = () => {
       {Component && (
         <PForm
           ref={formRef}
+          fullHeight
           variant={variant}
           size={size}
           color={color}

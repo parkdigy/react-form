@@ -48,7 +48,7 @@ const FormItemTextEditor = () => {
         </PForm>
       </OutlinedPaper>
       <br />
-      <PForm onSubmit={(data) => ll(data)}>
+      <PForm fullHeight onSubmit={(data) => ll(data)}>
         <PFormBody>
           <PFormRow>
             <PFormCol>

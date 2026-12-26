@@ -40,7 +40,7 @@ const FormItemDate = () => {
    * ******************************************************************************************************************/
 
   return (
-    <PForm onSubmit={handleSubmit}>
+    <PForm fullHeight onSubmit={handleSubmit}>
       <PFormBody>
         {/* date/time */}
         <PFormRow label='date/time' line>

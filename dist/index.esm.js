@@ -1026,8 +1026,8 @@ var PFormButton = function PFormButton(t0) {
     t4 = $[21];
   }
   return t4;
-};var _templateObject$i, _templateObject2$9;
-var IconPIcon = styled(PIcon)(_templateObject$i || (_templateObject$i = _taggedTemplateLiteral(["\n  vertical-align: middle;\n  margin-right: 3px;\n  margin-top: -4px;\n  margin-bottom: -2px;\n"])));
+};var _templateObject$h, _templateObject2$9;
+var IconPIcon = styled(PIcon)(_templateObject$h || (_templateObject$h = _taggedTemplateLiteral(["\n  vertical-align: middle;\n  margin-right: 3px;\n  margin-top: -4px;\n  margin-bottom: -2px;\n"])));
 var ChildrenSpan = styled('span')(_templateObject2$9 || (_templateObject2$9 = _taggedTemplateLiteral(["\n  vertical-align: middle;\n"])));var _excluded$J = ["ref", "children", "icon", "size", "style", "error", "warning"];
 var PFormLabel = function PFormLabel(t0) {
   var $ = c(25);
@@ -1119,8 +1119,8 @@ var PFormLabel = function PFormLabel(t0) {
     t3 = $[24];
   }
   return t3;
-};var _templateObject$h;
-var StyledLineBox = styled(Box)(_templateObject$h || (_templateObject$h = _taggedTemplateLiteral(["\n  border-bottom: thin solid #dfdfdf;\n  position: absolute;\n  left: 0;\n  top: 50%;\n  width: 100%;\n"])));
+};var _templateObject$g;
+var StyledLineBox = styled(Box)(_templateObject$g || (_templateObject$g = _taggedTemplateLiteral(["\n  border-bottom: thin solid #dfdfdf;\n  position: absolute;\n  left: 0;\n  top: 50%;\n  width: 100%;\n"])));
 var StyledErrorLineBox = styled(Box)(function (_ref) {
   var theme = _ref.theme;
   return {
@@ -1619,10 +1619,9 @@ var PFormBlock = function PFormBlock(t0) {
     t14 = $[63];
   }
   return t14;
-};var _templateObject$g;
-var StyledWrapGrid = styled(Grid)(_templateObject$g || (_templateObject$g = _taggedTemplateLiteral(["\n  width: 100%;\n"])));var _excluded$H = ["variant", "size", "color", "spacing", "focused", "labelShrink", "fullWidth"];
+};var _excluded$H = ["variant", "size", "color", "spacing", "focused", "labelShrink", "fullWidth"];
 var PFormRow = function PFormRow(t0) {
-  var $ = c(73);
+  var $ = c(72);
   var ref = t0.ref,
     initVariant = t0.variant,
     initSize = t0.size,
@@ -1839,123 +1838,112 @@ var PFormRow = function PFormRow(t0) {
     t9 = $[42];
   }
   var t10;
-  if ($[43] === Symbol["for"]("react.memo_cache_sentinel")) {
-    t10 = {
-      xs: 12
-    };
-    $[43] = t10;
-  } else {
-    t10 = $[43];
-  }
-  var t11;
-  if ($[44] !== fullHeight) {
-    t11 = fullHeight ? {
+  if ($[43] !== fullHeight) {
+    t10 = fullHeight ? {
       height: "100%"
     } : undefined;
-    $[44] = fullHeight;
-    $[45] = t11;
+    $[43] = fullHeight;
+    $[44] = t10;
   } else {
-    t11 = $[45];
+    t10 = $[44];
   }
-  var t12 = fullHeight ? "100%" : undefined;
-  var t13;
-  if ($[46] !== t12) {
-    t13 = {
+  var t11 = fullHeight ? "100%" : undefined;
+  var t12;
+  if ($[45] !== t11) {
+    t12 = {
       flexWrap: "nowrap",
-      height: t12
+      height: t11
     };
+    $[45] = t11;
     $[46] = t12;
-    $[47] = t13;
   } else {
-    t13 = $[47];
+    t12 = $[46];
   }
-  var t14;
-  if ($[48] !== children || $[49] !== spacing || $[50] !== t13) {
-    t14 = /*#__PURE__*/React.createElement(Grid, {
+  var t13;
+  if ($[47] !== children || $[48] !== spacing || $[49] !== t12) {
+    t13 = /*#__PURE__*/React.createElement(Grid, {
       className: "PFormRow-content",
       container: true,
       spacing: spacing,
       direction: "row",
-      style: t13
+      style: t12
     }, children);
-    $[48] = children;
-    $[49] = spacing;
+    $[47] = children;
+    $[48] = spacing;
+    $[49] = t12;
     $[50] = t13;
-    $[51] = t14;
   } else {
-    t14 = $[51];
+    t13 = $[50];
   }
-  var t15;
-  if ($[52] !== error || $[53] !== helperText) {
-    t15 = helperText && /*#__PURE__*/React.createElement(FormHelperText, {
+  var t14;
+  if ($[51] !== error || $[52] !== helperText) {
+    t14 = helperText && /*#__PURE__*/React.createElement(FormHelperText, {
       className: "PFormRow-helper-text",
       component: "div",
       error: error
     }, helperText);
-    $[52] = error;
-    $[53] = helperText;
-    $[54] = t15;
+    $[51] = error;
+    $[52] = helperText;
+    $[53] = t14;
   } else {
-    t15 = $[54];
+    t14 = $[53];
   }
-  var t16;
-  if ($[55] !== t11 || $[56] !== t14 || $[57] !== t15) {
-    t16 = /*#__PURE__*/React.createElement(StyledWrapGrid, {
-      size: t10,
+  var t15;
+  if ($[54] !== t10 || $[55] !== t13 || $[56] !== t14) {
+    t15 = /*#__PURE__*/React.createElement(Box, {
       className: "PFormRow-body",
-      style: t11
-    }, t14, t15);
-    $[55] = t11;
+      style: t10
+    }, t13, t14);
+    $[54] = t10;
+    $[55] = t13;
     $[56] = t14;
     $[57] = t15;
-    $[58] = t16;
   } else {
-    t16 = $[58];
+    t15 = $[57];
   }
-  var t17;
-  if ($[59] !== spacing || $[60] !== t16 || $[61] !== t8 || $[62] !== t9) {
-    t17 = /*#__PURE__*/React.createElement(Grid, {
-      container: true,
+  var t16;
+  if ($[58] !== spacing || $[59] !== t15 || $[60] !== t8 || $[61] !== t9) {
+    t16 = /*#__PURE__*/React.createElement(Stack, {
       spacing: spacing,
       style: t8
-    }, t9, t16);
-    $[59] = spacing;
-    $[60] = t16;
-    $[61] = t8;
-    $[62] = t9;
-    $[63] = t17;
+    }, t9, t15);
+    $[58] = spacing;
+    $[59] = t15;
+    $[60] = t8;
+    $[61] = t9;
+    $[62] = t16;
   } else {
-    t17 = $[63];
+    t16 = $[62];
   }
-  var t18;
-  if ($[64] !== ref || $[65] !== style_0 || $[66] !== sx || $[67] !== t17 || $[68] !== t7) {
-    t18 = /*#__PURE__*/React.createElement(Box, {
+  var t17;
+  if ($[63] !== ref || $[64] !== style_0 || $[65] !== sx || $[66] !== t16 || $[67] !== t7) {
+    t17 = /*#__PURE__*/React.createElement(Box, {
       ref: ref,
       className: t7,
       style: style_0,
       sx: sx
-    }, t17);
-    $[64] = ref;
-    $[65] = style_0;
-    $[66] = sx;
-    $[67] = t17;
-    $[68] = t7;
-    $[69] = t18;
+    }, t16);
+    $[63] = ref;
+    $[64] = style_0;
+    $[65] = sx;
+    $[66] = t16;
+    $[67] = t7;
+    $[68] = t17;
   } else {
-    t18 = $[69];
+    t17 = $[68];
   }
-  var t19;
-  if ($[70] !== t18 || $[71] !== t6) {
-    t19 = /*#__PURE__*/React.createElement(PFormContextProvider, {
+  var t18;
+  if ($[69] !== t17 || $[70] !== t6) {
+    t18 = /*#__PURE__*/React.createElement(PFormContextProvider, {
       value: t6
-    }, t18);
-    $[70] = t18;
-    $[71] = t6;
-    $[72] = t19;
+    }, t17);
+    $[69] = t17;
+    $[70] = t6;
+    $[71] = t18;
   } else {
-    t19 = $[72];
+    t18 = $[71];
   }
-  return t19;
+  return t18;
 };var _templateObject$f, _templateObject2$8, _templateObject3$4;
 var StyledFormLabelContainerDiv = styled('div')(_templateObject$f || (_templateObject$f = _taggedTemplateLiteral(["\n  position: relative;\n  height: 20px;\n"])));
 var StyledFormLabel = styled(PFormLabel)(_templateObject2$8 || (_templateObject2$8 = _taggedTemplateLiteral(["\n  position: absolute;\n  left: 5px;\n  top: 0;\n"])));

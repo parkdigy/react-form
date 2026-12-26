@@ -1,10 +1,9 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import classNames from 'classnames';
-import { Box, FormHelperText, Grid } from '@mui/material';
+import { Box, FormHelperText, Grid, Stack } from '@mui/material';
 import { type PFormRowProps as Props, type PFormColsInRowMap } from './PFormRow.types';
 import { useFormState } from '../../PFormContext';
 import PFormDivider from '../PFormDivider';
-import { StyledWrapGrid } from './PFormRow.style.private';
 import PFormContextProvider from '../../PFormContextProvider';
 
 const PFormRow = ({
@@ -149,7 +148,7 @@ const PFormRow = ({
       }}
     >
       <Box ref={ref} className={classNames(className, 'PFormRow')} style={style} sx={sx}>
-        <Grid container spacing={spacing} style={fullHeight ? { height: '100%' } : undefined}>
+        <Stack spacing={spacing} style={fullHeight ? { height: '100%' } : undefined}>
           {(icon || label || line) && (
             <PFormDivider
               className={classNames(className, 'PFormRow-header')}
@@ -165,11 +164,7 @@ const PFormRow = ({
               endAdornment={endAdornment}
             />
           )}
-          <StyledWrapGrid
-            size={{ xs: 12 }}
-            className='PFormRow-body'
-            style={fullHeight ? { height: '100%' } : undefined}
-          >
+          <Box className='PFormRow-body' style={fullHeight ? { height: '100%' } : undefined}>
             <Grid
               className='PFormRow-content'
               container
@@ -184,8 +179,8 @@ const PFormRow = ({
                 {helperText}
               </FormHelperText>
             )}
-          </StyledWrapGrid>
-        </Grid>
+          </Box>
+        </Stack>
       </Box>
     </PFormContextProvider>
   );
