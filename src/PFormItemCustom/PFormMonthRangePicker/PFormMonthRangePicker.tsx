@@ -131,7 +131,7 @@ export const PFormMonthRangePickerInternal = ({
   const endInputRef = useRef<HTMLInputElement>(undefined);
   const startInputDatePickerErrorRef = useRef<DateValidationError>(null);
   const endInputDatePickerErrorRef = useRef<DateValidationError>(null);
-  const openValueRef = useRef<PFormMonthRangePickerValue>(undefined);
+  const openValueRef = useRef<PFormMonthRangePickerValue>(initValue);
   const onChangeRef = useAutoUpdateRef(onChange);
   const onValidateRef = useAutoUpdateRef(onValidate);
 
@@ -323,7 +323,7 @@ export const PFormMonthRangePickerInternal = ({
     if (open) {
       openValueRef.current = valueRef.current;
     } else {
-      if (openValueRef.current !== valueRef.current) {
+      if ((openValueRef.current ?? undefined) !== (valueRef.current ?? undefined)) {
         let runOnRequestSearchSubmit;
         if (openValueRef.current && valueRef.current) {
           runOnRequestSearchSubmit = openValueRef.current !== valueRef.current;

@@ -107,7 +107,7 @@ export const PrivateDatePickerInternal = ({
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
   const mouseDownTimeRef = useRef<number>(null);
   const datePickerErrorRef = useRef<DateValidationError>(null);
-  const openValueRef = useRef<PrivateDatePickerValue | null>(null);
+  const openValueRef = useRef<PrivateDatePickerValue | null>(initValue);
   const onValidateRef = useAutoUpdateRef(initOnValidate);
   const onChangeRef = useAutoUpdateRef(onChange);
 

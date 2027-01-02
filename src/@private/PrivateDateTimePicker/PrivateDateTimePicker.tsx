@@ -107,7 +107,7 @@ export const PrivateDateTimePickerInternal = ({
   const textFieldInputRef = useRef<HTMLInputElement>(undefined);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const mouseDownTimeRef = useRef<number>(undefined);
-  const openValueRef = useRef<PrivateDatePickerValue | undefined>(undefined);
+  const openValueRef = useRef<PrivateDatePickerValue | undefined>(initValue);
   const onValidateRef = useAutoUpdateRef(onValidate);
   const onChangeRef = useAutoUpdateRef(onChange);
   const initValueRef = useAutoUpdateRef(initValue);
@@ -309,7 +309,7 @@ export const PrivateDateTimePickerInternal = ({
     if (isOpen) {
       openValueRef.current = valueRef.current;
     } else {
-      if (openValueRef.current !== valueRef.current) {
+      if ((openValueRef.current ?? undefined) !== (valueRef.current ?? undefined)) {
         let runOnRequestSearchSubmit;
         if (openValueRef.current && valueRef.current) {
           runOnRequestSearchSubmit = !openValueRef.current.isSame(valueRef.current, 'second');

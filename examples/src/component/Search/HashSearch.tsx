@@ -106,7 +106,7 @@ const HashSearch = () => {
             <PSearchButton startIcon='download' />
             <PSearchButton
               startIcon='add'
-              startIconMarginLeft={-5}
+              startIconMarginLeft='-5px'
               variant='contained'
               onClick={() => {
                 ll(searchRef.current?.getItem('search_date_from'));

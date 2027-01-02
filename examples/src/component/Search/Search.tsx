@@ -77,7 +77,7 @@ const Search = () => {
             </>
             <PSearchButton
               startIcon='add'
-              startIconMarginLeft={-5}
+              startIconMarginLeft={'-5px'}
               variant='contained'
               onClick={() => {
                 ll('click');

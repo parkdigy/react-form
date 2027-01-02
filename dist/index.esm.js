@@ -14671,7 +14671,7 @@ var PrivateDatePickerInternal = function PrivateDatePickerInternal(t0) {
   var closeTimeoutRef = useRef(null);
   var mouseDownTimeRef = useRef(null);
   var datePickerErrorRef = useRef(null);
-  var openValueRef = useRef(null);
+  var openValueRef = useRef(initValue);
   var onValidateRef = useAutoUpdateRef(initOnValidate);
   var onChangeRef = useAutoUpdateRef(onChange);
   var _useFormState = useFormState(),
@@ -16722,7 +16722,7 @@ var PrivateDateTimePickerInternal = function PrivateDateTimePickerInternal(t0) {
   var textFieldInputRef = useRef(undefined);
   var closeTimeoutRef = useRef(undefined);
   var mouseDownTimeRef = useRef(undefined);
-  var openValueRef = useRef(undefined);
+  var openValueRef = useRef(initValue);
   var onValidateRef = useAutoUpdateRef(onValidate);
   var onChangeRef = useAutoUpdateRef(onChange);
   var initValueRef = useAutoUpdateRef(initValue);
@@ -17073,7 +17073,8 @@ var PrivateDateTimePickerInternal = function PrivateDateTimePickerInternal(t0) {
       if (isOpen) {
         openValueRef.current = valueRef.current;
       } else {
-        if (openValueRef.current !== valueRef.current) {
+        var _openValueRef$current, _valueRef$current;
+        if (((_openValueRef$current = openValueRef.current) !== null && _openValueRef$current !== void 0 ? _openValueRef$current : undefined) !== ((_valueRef$current = valueRef.current) !== null && _valueRef$current !== void 0 ? _valueRef$current : undefined)) {
           var runOnRequestSearchSubmit;
           if (openValueRef.current && valueRef.current) {
             runOnRequestSearchSubmit = !openValueRef.current.isSame(valueRef.current, "second");
@@ -17353,19 +17354,19 @@ var PrivateDateTimePickerInternal = function PrivateDateTimePickerInternal(t0) {
         });
         if (time) {
           if (finalValue_0) {
-            bb281: switch (unit) {
+            bb289: switch (unit) {
               case "date":
               case "action_date":
                 {
                   var _privateStaticDateTim;
                   (_privateStaticDateTim = privateStaticDateTimePickerRef.current) === null || _privateStaticDateTim === void 0 || _privateStaticDateTim.timeSelectScrollToDate(finalValue_0);
-                  break bb281;
+                  break bb289;
                 }
               case "hour":
                 {
                   var _privateStaticDateTim2;
                   (_privateStaticDateTim2 = privateStaticDateTimePickerRef.current) === null || _privateStaticDateTim2 === void 0 || _privateStaticDateTim2.timeSelectScrollToDate(finalValue_0, ["minute", "second"]);
-                  break bb281;
+                  break bb289;
                 }
               case "minute":
                 {
@@ -17883,16 +17884,16 @@ var PrivateDateTimePickerInternal = function PrivateDateTimePickerInternal(t0) {
     t78 = function t78(reason, v) {
       if (disablePast) {
         var formatStr;
-        bb448: switch (time) {
+        bb456: switch (time) {
           case "hour":
             {
               formatStr = "YYYY-MM-DD HH";
-              break bb448;
+              break bb456;
             }
           case "minute":
             {
               formatStr = "YYYY-MM-DD HH:mm";
-              break bb448;
+              break bb456;
             }
           case "second":
             {
@@ -22155,7 +22156,7 @@ var PFormDateRangePickerInternal = function PFormDateRangePickerInternal(t0) {
   var mouseDownTimeRef = useRef(undefined);
   var startInputDatePickerErrorRef = useRef(null);
   var endInputDatePickerErrorRef = useRef(null);
-  var openValueRef = useRef(undefined);
+  var openValueRef = useRef(initValue);
   var onChangeRef = useAutoUpdateRef(onChange);
   var onValidateRef = useAutoUpdateRef(onValidate);
   var _useState = useState(),
@@ -25201,7 +25202,7 @@ var PFormMonthPickerInternal = function PFormMonthPickerInternal(t0) {
   var closeTimeoutRef = useRef(undefined);
   var mouseDownTimeRef = useRef(undefined);
   var inputDatePickerErrorRef = useRef(null);
-  var openValueRef = useRef(undefined);
+  var openValueRef = useRef(initValue);
   var onChangeRef = useAutoUpdateRef(onChange);
   var onValidateRef = useAutoUpdateRef(onValidate);
   var _useState = useState(),
@@ -25522,7 +25523,8 @@ var PFormMonthPickerInternal = function PFormMonthPickerInternal(t0) {
       if (open) {
         openValueRef.current = valueRef.current;
       } else {
-        if (openValueRef.current !== valueRef.current) {
+        var _openValueRef$current, _valueRef$current;
+        if (((_openValueRef$current = openValueRef.current) !== null && _openValueRef$current !== void 0 ? _openValueRef$current : undefined) !== ((_valueRef$current = valueRef.current) !== null && _valueRef$current !== void 0 ? _valueRef$current : undefined)) {
           var runOnRequestSearchSubmit;
           if (openValueRef.current && valueRef.current) {
             runOnRequestSearchSubmit = openValueRef.current.year !== valueRef.current.year || openValueRef.current.month !== valueRef.current.month;
@@ -26428,7 +26430,7 @@ var PFormMonthRangePickerInternal = function PFormMonthRangePickerInternal(t0) {
   var endInputRef = useRef(undefined);
   var startInputDatePickerErrorRef = useRef(null);
   var endInputDatePickerErrorRef = useRef(null);
-  var openValueRef = useRef(undefined);
+  var openValueRef = useRef(initValue);
   var onChangeRef = useAutoUpdateRef(onChange);
   var onValidateRef = useAutoUpdateRef(onValidate);
   var _useState = useState(),
@@ -26790,7 +26792,8 @@ var PFormMonthRangePickerInternal = function PFormMonthRangePickerInternal(t0) {
       if (open) {
         openValueRef.current = valueRef.current;
       } else {
-        if (openValueRef.current !== valueRef.current) {
+        var _openValueRef$current, _valueRef$current;
+        if (((_openValueRef$current = openValueRef.current) !== null && _openValueRef$current !== void 0 ? _openValueRef$current : undefined) !== ((_valueRef$current = valueRef.current) !== null && _valueRef$current !== void 0 ? _valueRef$current : undefined)) {
           var runOnRequestSearchSubmit;
           if (openValueRef.current && valueRef.current) {
             runOnRequestSearchSubmit = openValueRef.current !== valueRef.current;
@@ -27960,7 +27963,7 @@ var PFormYearPickerInternal = function PFormYearPickerInternal(t0) {
   var closeTimeoutRef = useRef(undefined);
   var mouseDownTimeRef = useRef(undefined);
   var inputDatePickerErrorRef = useRef(null);
-  var openValueRef = useRef(undefined);
+  var openValueRef = useRef(initValue);
   var onChangeRef = useAutoUpdateRef(onChange);
   var onValidateRef = useAutoUpdateRef(onValidate);
   var _useState = useState(initError),
@@ -28246,7 +28249,8 @@ var PFormYearPickerInternal = function PFormYearPickerInternal(t0) {
       if (open) {
         openValueRef.current = valueRef.current;
       } else {
-        if (openValueRef.current !== valueRef.current) {
+        var _openValueRef$current, _valueRef$current;
+        if (((_openValueRef$current = openValueRef.current) !== null && _openValueRef$current !== void 0 ? _openValueRef$current : undefined) !== ((_valueRef$current = valueRef.current) !== null && _valueRef$current !== void 0 ? _valueRef$current : undefined)) {
           var runOnRequestSearchSubmit;
           if (openValueRef.current && valueRef.current) {
             runOnRequestSearchSubmit = openValueRef.current !== valueRef.current;

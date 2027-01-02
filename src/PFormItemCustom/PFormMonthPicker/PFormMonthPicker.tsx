@@ -119,7 +119,7 @@ export const PFormMonthPickerInternal = ({
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const mouseDownTimeRef = useRef<number>(undefined);
   const inputDatePickerErrorRef = useRef<DateValidationError>(null);
-  const openValueRef = useRef<PFormMonthPickerValue>(undefined);
+  const openValueRef = useRef<PFormMonthPickerValue>(initValue);
   const onChangeRef = useAutoUpdateRef(onChange);
   const onValidateRef = useAutoUpdateRef(onValidate);
 
@@ -286,7 +286,7 @@ export const PFormMonthPickerInternal = ({
     if (open) {
       openValueRef.current = valueRef.current;
     } else {
-      if (openValueRef.current !== valueRef.current) {
+      if ((openValueRef.current ?? undefined) !== (valueRef.current ?? undefined)) {
         let runOnRequestSearchSubmit;
         if (openValueRef.current && valueRef.current) {
           runOnRequestSearchSubmit =

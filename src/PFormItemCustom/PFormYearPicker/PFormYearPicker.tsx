@@ -115,7 +115,7 @@ export const PFormYearPickerInternal = ({
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const mouseDownTimeRef = useRef<number>(undefined);
   const inputDatePickerErrorRef = useRef<DateValidationError>(null);
-  const openValueRef = useRef<PFormYearPickerValue>(undefined);
+  const openValueRef = useRef<PFormYearPickerValue>(initValue);
   const onChangeRef = useAutoUpdateRef(onChange);
   const onValidateRef = useAutoUpdateRef(onValidate);
 
@@ -268,7 +268,7 @@ export const PFormYearPickerInternal = ({
     if (open) {
       openValueRef.current = valueRef.current;
     } else {
-      if (openValueRef.current !== valueRef.current) {
+      if ((openValueRef.current ?? undefined) !== (valueRef.current ?? undefined)) {
         let runOnRequestSearchSubmit;
         if (openValueRef.current && valueRef.current) {
           runOnRequestSearchSubmit = openValueRef.current !== valueRef.current;

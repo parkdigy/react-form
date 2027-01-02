@@ -138,7 +138,7 @@ export const PFormDateRangePickerInternal = ({
   const mouseDownTimeRef = useRef<number>(undefined);
   const startInputDatePickerErrorRef = useRef<DateValidationError>(null);
   const endInputDatePickerErrorRef = useRef<DateValidationError>(null);
-  const openValueRef = useRef<PFormDateRangePickerValue>(undefined);
+  const openValueRef = useRef<PFormDateRangePickerValue>(initValue);
   const onChangeRef = useAutoUpdateRef(onChange);
   const onValidateRef = useAutoUpdateRef(onValidate);
 
